@@ -69,6 +69,20 @@
   padding: 6rem 2rem 2rem 2rem; /* padding-top accounts for navbar */
 }
 
+/* Section spacing overrides */
+#projects {
+  min-height: auto;
+  padding-top: 6rem;
+  padding-bottom: 3.5rem;
+}
+
+#contact {
+  min-height: 50vh;
+  justify-content: flex-start;
+  padding-top: 3.5rem;
+  padding-bottom: 6rem;
+}
+
 .section-title {
   font-size: 2.5rem;
   color: #fff;
@@ -159,8 +173,7 @@
   gap: 1.5rem;
   width: 100%;
   max-width: 1200px;
-  /* Prevent wrapping so they stay on the same horizontal line */
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .project-card {
@@ -168,7 +181,7 @@
   color: inherit;
   cursor: pointer;
   height: 130px; /* Vertically smaller */
-  flex: 1; /* Stretch horizontally to fill the grid */
+  flex: 0 0 calc((100% - 4.5rem - 1px) / 4); /* Keep original 4-column block size */
   display: flex;
   min-width: 0;
 }

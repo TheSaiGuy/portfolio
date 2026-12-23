@@ -63,6 +63,9 @@ function Home() {
           }
         }
       }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = 'contact';
+      }
       setActiveSection(current);
     };
 
