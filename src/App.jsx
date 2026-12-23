@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { HashRouter as Router, Routes, Route, Link, useParams, useNavigate } from 'react-router-dom';
 import LightPillar from './components/LightPillar';
-import GlassSurface from './components/GlassSurface';
+import GlassTabNav from './components/GlassTabNav';
 import BorderGlow from './components/BorderGlow';
 import GradientText from './components/GradientText';
 import { LiquidMetalButton } from './shaders/liquid-metal-button/LiquidMetalButton';
@@ -40,19 +40,21 @@ const projects = [
   }
 ];
 
+const NAV_TABS = [
+  { id: 'about', label: 'About Me' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' }
+];
+
 function Home() {
   const [activeSection, setActiveSection] = useState('about');
-  const [orbStyle, setOrbStyle] = useState({ left: 0, width: 0, opacity: 0 });
-  
-  const aboutRef = useRef(null);
-  const projectsRef = useRef(null);
-  const contactRef = useRef(null);
-  const refs = { about: aboutRef, projects: projectsRef, contact: contactRef };
+  const navLockRef = useRef(0);
 
   const sections = ['about', 'projects', 'contact'];
 
   useEffect(() => {
     const handleScroll = () => {
+      if (Date.now() < navLockRef.current) return;
       let current = 'about';
       // Find the last section whose top is at or above the middle of the viewport
       for (const sec of sections) {
@@ -76,26 +78,9 @@ function Home() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    const updateOrb = () => {
-      const activeEl = refs[activeSection]?.current;
-      if (activeEl) {
-        // Add a small padding to the orb width
-        setOrbStyle({
-          left: activeEl.offsetLeft - 16,
-          width: activeEl.offsetWidth + 32,
-          opacity: 1
-        });
-      }
-    };
-
-    updateOrb();
-    window.addEventListener('resize', updateOrb);
-    return () => window.removeEventListener('resize', updateOrb);
-  }, [activeSection]);
-
-  const scrollToSection = (e, id) => {
-    e.preventDefault();
+  const handleSelectSection = (id) => {
+    setActiveSection(id);
+    navLockRef.current = Date.now() + 800;
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -121,35 +106,11 @@ function Home() {
         />
       </div>
 
-      <div className="glass-navbar-shell">
-        <GlassSurface
-          width={380}
-          height={64}
-          borderRadius={40}
-          tint="auto"
-          tintOpacity={0.7}
-          frost={10}
-          refraction={1}
-          depth={20}
-          zoom={1}
-          dispersion={0}
-          shine={1}
-          lightAngle={315}
-          shadow={0.5}
-          saturation={1}
-          brightness={1}
-          elasticity={1}
-          followPointer
-          style={{ maxWidth: 'calc(100vw - 2rem)' }}
-        >
-          <nav className="glass-navbar">
-            <div className="nav-orb" style={orbStyle} />
-            <a ref={aboutRef} href="#about" onClick={(e) => scrollToSection(e, 'about')} className={activeSection === 'about' ? 'active' : ''}>About Me</a>
-            <a ref={projectsRef} href="#projects" onClick={(e) => scrollToSection(e, 'projects')} className={activeSection === 'projects' ? 'active' : ''}>Projects</a>
-            <a ref={contactRef} href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className={activeSection === 'contact' ? 'active' : ''}>Contact</a>
-          </nav>
-        </GlassSurface>
-      </div>
+      <GlassTabNav
+        tabs={NAV_TABS}
+        activeId={activeSection}
+        onSelect={handleSelectSection}
+      />
 
       <div className="portfolio-container" style={{ position: 'relative', zIndex: 1 }}>
         
