@@ -76,6 +76,7 @@ const LightPillar = ({
       renderer = new THREE.WebGLRenderer({
         antialias: false,
         alpha: true,
+        preserveDrawingBuffer: true,
         powerPreference: effectiveQuality === 'high' ? 'high-performance' : 'low-power',
         precision: settings.precision,
         stencil: false,
