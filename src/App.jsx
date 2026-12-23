@@ -31,6 +31,11 @@ const projects = [
     id: 'launch-lugs',
     title: 'Launch Lugs Design',
     description: 'Dual-pin rail departure mechanism and clearance analysis.',
+  },
+  {
+    id: 'project-5',
+    title: 'Project 5',
+    description: 'Details coming soon.',
   }
 ];
 
