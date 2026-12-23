@@ -187,8 +187,42 @@ function Home() {
 
         {/* Contact Section */}
         <section id="contact" className="section-container">
-          <h2 className="section-title">Contact</h2>
-          {/* Placeholder for future contact form/info */}
+          <div className="contact-wrapper">
+            <div className="contact-header">
+              <p className="contact-eyebrow">GET IN TOUCH</p>
+              <h2 className="contact-title">Contact Me</h2>
+              <div className="contact-divider-accent" />
+            </div>
+
+            <div className="contact-list">
+              <a href="mailto:sai.telidev@gmail.com" className="contact-row">
+                <span className="contact-label">EMAIL</span>
+                <span className="contact-value">sai.telidev@gmail.com</span>
+                <span className="contact-arrow" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17L17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </span>
+              </a>
+
+              <a
+                href="https://github.com/TheSaiGuy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-row"
+              >
+                <span className="contact-label">GITHUB</span>
+                <span className="contact-value">TheSaiGuy@github</span>
+                <span className="contact-arrow" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17L17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
         </section>
 
       </div>
