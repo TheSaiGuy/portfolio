@@ -157,48 +157,42 @@ function Home() {
                           <span className="pc-exp-org">Relativity Space</span>
                           <span className="pc-exp-date">2026</span>
                         </div>
-                        <div className="pc-exp-role">Mechanical Engineer Intern</div>
-                        <div className="pc-exp-desc">Cold spray AM &amp; nozzle CFD; cut oxygen pickup by 70%.</div>
+                        <div className="pc-exp-role">Mechanical Engineer Intern · Cold spray AM &amp; nozzle CFD (−70% O₂)</div>
                       </div>
                       <div className="pc-exp-item">
                         <div className="pc-exp-top">
                           <span className="pc-exp-org">Aerospace Robotics Lab</span>
                           <span className="pc-exp-date">2025–Present</span>
                         </div>
-                        <div className="pc-exp-role">GNC Engineer</div>
-                        <div className="pc-exp-desc">Lunar rover ROS2 control &amp; neural-network EKF estimation.</div>
+                        <div className="pc-exp-role">GNC Engineer · Lunar rover ROS2 control &amp; NN-EKF</div>
                       </div>
                       <div className="pc-exp-item">
                         <div className="pc-exp-top">
                           <span className="pc-exp-org">Airbus</span>
                           <span className="pc-exp-date">2025</span>
                         </div>
-                        <div className="pc-exp-role">Systems Engineering Intern</div>
-                        <div className="pc-exp-desc">Cabin certification traceability &amp; seat lifecycle modeling.</div>
+                        <div className="pc-exp-role">Systems Eng. Intern · Cabin cert. &amp; seat lifecycle models</div>
                       </div>
                       <div className="pc-exp-item">
                         <div className="pc-exp-top">
                           <span className="pc-exp-org">GT Supersonics Club</span>
                           <span className="pc-exp-date">2024–Present</span>
                         </div>
-                        <div className="pc-exp-role">GNC &amp; Propulsion Engineer</div>
-                        <div className="pc-exp-desc">6DOF Simulink FDM, EKF &amp; supersonic plug-nozzle CFD.</div>
+                        <div className="pc-exp-role">GNC &amp; Propulsion · 6DOF Simulink, EKF &amp; nozzle CFD</div>
                       </div>
                       <div className="pc-exp-item">
                         <div className="pc-exp-top">
                           <span className="pc-exp-org">Yellow Jacket Space Program</span>
                           <span className="pc-exp-date">2023–Present</span>
                         </div>
-                        <div className="pc-exp-role">Propulsion &amp; Structures</div>
-                        <div className="pc-exp-desc">Elytra structures, launch lugs &amp; GSE nitrogen P&amp;ID.</div>
+                        <div className="pc-exp-role">Propulsion &amp; Structures · Elytra, launch lugs &amp; GSE P&amp;ID</div>
                       </div>
                       <div className="pc-exp-item">
                         <div className="pc-exp-top">
                           <span className="pc-exp-org">Computational Combustion Lab</span>
                           <span className="pc-exp-date">2024–2025</span>
                         </div>
-                        <div className="pc-exp-role">CFD Software Developer</div>
-                        <div className="pc-exp-desc">Parallelized exascale Python CFD solver (CuPy, mpi4py).</div>
+                        <div className="pc-exp-role">CFD Software Dev · Exascale Python solver (CuPy, mpi4py)</div>
                       </div>
                     </div>
                     <div className="pc-back-footer">Click to flip back ↺</div>
