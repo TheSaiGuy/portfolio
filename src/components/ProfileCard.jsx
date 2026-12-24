@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useEffect, useRef, useCallback, useMemo, useState } from 'react';
 import './ProfileCard.css';
 
 const DEFAULT_INNER_GRADIENT = 'linear-gradient(145deg, rgba(235,173,15,0.1) 0%, rgba(43,137,203,0.1) 100%)';
@@ -34,10 +34,12 @@ const ProfileCardComponent = ({
   status = 'Online',
   contactText = 'Contact',
   showUserInfo = true,
-  onContactClick
+  onContactClick,
+  backContent = null
 }) => {
   const wrapRef = useRef(null);
   const shellRef = useRef(null);
+  const [isFlipped, setIsFlipped] = useState(false);
 
   const enterTimerRef = useRef(null);
   const leaveRafRef = useRef(null);
@@ -300,66 +302,104 @@ const ProfileCardComponent = ({
     [iconUrl, grainUrl, innerGradient, behindGlowColor, behindGlowSize]
   );
 
-  const handleContactClick = useCallback(() => {
+  const handleContactClick = useCallback((e) => {
+    e.stopPropagation();
     onContactClick?.();
   }, [onContactClick]);
+
+  const handleCardClick = useCallback(() => {
+    if (!backContent) return;
+    setIsFlipped(prev => !prev);
+  }, [backContent]);
+
+  const handleCardKeyDown = useCallback((e) => {
+    if (!backContent) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setIsFlipped(prev => !prev);
+    }
+  }, [backContent]);
 
   return (
     <div ref={wrapRef} className={`pc-card-wrapper ${className}`.trim()} style={cardStyle}>
       {behindGlowEnabled && <div className="pc-behind" />}
-      <div ref={shellRef} className="pc-card-shell">
-        <section className="pc-card">
-          <div className="pc-inside">
-            <div className="pc-shine" />
-            <div className="pc-glare" />
-            <div className="pc-content pc-avatar-content">
-              <img
-                className="avatar"
-                src={avatarUrl}
-                alt={`${name || 'User'} avatar`}
-                loading="lazy"
-                onError={e => {
-                  const t = e.target;
-                  t.style.display = 'none';
-                }}
-              />
-              {showUserInfo && (
-                <div className="pc-user-info">
-                  <div className="pc-user-details">
-                    {miniAvatarUrl && (
-                      <div className="pc-mini-avatar">
-                        <img
-                          src={miniAvatarUrl}
-                          alt={`${name || 'User'} mini avatar`}
-                          loading="lazy"
-                        />
+      <div
+        ref={shellRef}
+        className={`pc-card-shell${isFlipped ? ' is-flipped' : ''}${backContent ? ' is-flippable' : ''}`}
+        role={backContent ? 'button' : undefined}
+        tabIndex={backContent ? 0 : undefined}
+        aria-label={
+          backContent
+            ? isFlipped
+              ? 'Flip card back to photo'
+              : 'Flip card to view experience'
+            : undefined
+        }
+        aria-pressed={backContent ? isFlipped : undefined}
+        onClick={handleCardClick}
+        onKeyDown={handleCardKeyDown}
+      >
+        <div className="pc-card-tilt">
+          <div className="pc-flipper">
+            <section className="pc-card pc-card-front">
+              <div className="pc-inside">
+                <div className="pc-shine" />
+                <div className="pc-glare" />
+                <div className="pc-content pc-avatar-content">
+                  <img
+                    className="avatar"
+                    src={avatarUrl}
+                    alt={`${name || 'User'} avatar`}
+                    loading="lazy"
+                    onError={e => {
+                      const t = e.target;
+                      t.style.display = 'none';
+                    }}
+                  />
+                  {showUserInfo && (
+                    <div className="pc-user-info">
+                      <div className="pc-user-details">
+                        {miniAvatarUrl && (
+                          <div className="pc-mini-avatar">
+                            <img
+                              src={miniAvatarUrl}
+                              alt={`${name || 'User'} mini avatar`}
+                              loading="lazy"
+                            />
+                          </div>
+                        )}
+                        <div className="pc-user-text">
+                          <div className="pc-handle">@{handle}</div>
+                          <div className="pc-status">{status}</div>
+                        </div>
                       </div>
-                    )}
-                    <div className="pc-user-text">
-                      <div className="pc-handle">@{handle}</div>
-                      <div className="pc-status">{status}</div>
+                      <button
+                        className="pc-contact-btn"
+                        onClick={handleContactClick}
+                        style={{ pointerEvents: 'auto' }}
+                        type="button"
+                        aria-label={`Contact ${name || 'user'}`}
+                      >
+                        {contactText}
+                      </button>
                     </div>
-                  </div>
-                  <button
-                    className="pc-contact-btn"
-                    onClick={handleContactClick}
-                    style={{ pointerEvents: 'auto' }}
-                    type="button"
-                    aria-label={`Contact ${name || 'user'}`}
-                  >
-                    {contactText}
-                  </button>
+                  )}
                 </div>
-              )}
-            </div>
-            <div className="pc-content">
-              <div className="pc-details">
-                <h3>{name}</h3>
-                <p>{title}</p>
+                <div className="pc-content">
+                  <div className="pc-details">
+                    <h3>{name}</h3>
+                    <p>{title}</p>
+                  </div>
+                </div>
               </div>
-            </div>
+            </section>
+            {backContent && (
+              <section className="pc-card pc-card-back" aria-hidden={!isFlipped}>
+                {backContent}
+              </section>
+            )}
           </div>
-        </section>
+        </div>
       </div>
     </div>
   );

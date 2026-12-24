@@ -142,8 +142,68 @@ function Home() {
                 showUserInfo={false}
                 enableTilt={true}
                 enableMobileTilt={false}
-                onContactClick={() => window.open('mailto:test@example.com')}
+                onContactClick={() => window.open('mailto:sai.telidev@gmail.com')}
                 behindGlowEnabled={true}
+                backContent={
+                  <div className="pc-back-content">
+                    <div className="pc-back-header">
+                      <span className="pc-back-eyebrow">EXPERIENCE</span>
+                      <span className="pc-back-edu">Georgia Tech · BS/MS AE</span>
+                    </div>
+                    <div className="pc-back-accent" />
+                    <div className="pc-exp-list">
+                      <div className="pc-exp-item">
+                        <div className="pc-exp-top">
+                          <span className="pc-exp-org">Relativity Space</span>
+                          <span className="pc-exp-date">2026</span>
+                        </div>
+                        <div className="pc-exp-role">Mechanical Engineer Intern</div>
+                        <div className="pc-exp-desc">Cold spray AM &amp; nozzle CFD; cut oxygen pickup by 70%.</div>
+                      </div>
+                      <div className="pc-exp-item">
+                        <div className="pc-exp-top">
+                          <span className="pc-exp-org">Aerospace Robotics Lab</span>
+                          <span className="pc-exp-date">2025–Present</span>
+                        </div>
+                        <div className="pc-exp-role">GNC Engineer</div>
+                        <div className="pc-exp-desc">Lunar rover ROS2 control &amp; neural-network EKF estimation.</div>
+                      </div>
+                      <div className="pc-exp-item">
+                        <div className="pc-exp-top">
+                          <span className="pc-exp-org">Airbus</span>
+                          <span className="pc-exp-date">2025</span>
+                        </div>
+                        <div className="pc-exp-role">Systems Engineering Intern</div>
+                        <div className="pc-exp-desc">Cabin certification traceability &amp; seat lifecycle modeling.</div>
+                      </div>
+                      <div className="pc-exp-item">
+                        <div className="pc-exp-top">
+                          <span className="pc-exp-org">GT Supersonics Club</span>
+                          <span className="pc-exp-date">2024–Present</span>
+                        </div>
+                        <div className="pc-exp-role">GNC &amp; Propulsion Engineer</div>
+                        <div className="pc-exp-desc">6DOF Simulink FDM, EKF &amp; supersonic plug-nozzle CFD.</div>
+                      </div>
+                      <div className="pc-exp-item">
+                        <div className="pc-exp-top">
+                          <span className="pc-exp-org">Yellow Jacket Space Program</span>
+                          <span className="pc-exp-date">2023–Present</span>
+                        </div>
+                        <div className="pc-exp-role">Propulsion &amp; Structures</div>
+                        <div className="pc-exp-desc">Elytra structures, launch lugs &amp; GSE nitrogen P&amp;ID.</div>
+                      </div>
+                      <div className="pc-exp-item">
+                        <div className="pc-exp-top">
+                          <span className="pc-exp-org">Computational Combustion Lab</span>
+                          <span className="pc-exp-date">2024–2025</span>
+                        </div>
+                        <div className="pc-exp-role">CFD Software Developer</div>
+                        <div className="pc-exp-desc">Parallelized exascale Python CFD solver (CuPy, mpi4py).</div>
+                      </div>
+                    </div>
+                    <div className="pc-back-footer">Click to flip back ↺</div>
+                  </div>
+                }
               />
             </div>
           </div>
@@ -151,7 +211,7 @@ function Home() {
 
         {/* Projects Section */}
         <section id="projects" className="section-container">
-          <h2 className="section-title">Projects</h2>
+          <h2 className="section-title">Some "Things" I've enjoyed doing...</h2>
           <div className="projects-grid">
             {projects.map((project, index) => (
               <Link key={project.id} to={`/project/${project.id}`} className="project-card">
