@@ -1,35 +1,33 @@
 .p5-page {
   min-height: 100vh;
   width: 100%;
-  background: radial-gradient(circle at 80% 10%, rgba(43, 137, 203, 0.08) 0%, transparent 40%),
-              radial-gradient(circle at 18% 30%, rgba(235, 173, 15, 0.07) 0%, transparent 45%),
-              #050507;
+  background: #000000;
   color: #e4e4e7;
   position: relative;
 }
 
 .p5-home-btn {
-  position: fixed;
+  position: absolute;
   top: -65px;
   left: -65px;
   width: 360px;
   height: 230px;
-  z-index: 30;
+  z-index: 15;
   -webkit-tap-highlight-color: transparent;
 }
 
 .p5-sidebar {
   position: fixed;
-  left: 56px;
+  left: 48px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 20;
 }
 
 .p5-main {
-  max-width: 940px;
-  margin: 0 auto;
-  padding: 6.5rem 2.5rem 6rem 18rem;
+  width: min(920px, calc(100% - 290px));
+  margin: 0 auto 0 250px;
+  padding: 6.5rem 2.5rem 6rem 1rem;
   display: flex;
   flex-direction: column;
   gap: 5rem;
@@ -191,6 +189,8 @@
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-x: auto;
+  min-width: 0;
 }
 
 .p5-card h3 {
@@ -309,7 +309,7 @@
 .p5-table th,
 .p5-table td {
   text-align: left;
-  padding: 0.62rem 0.55rem;
+  padding: 0.58rem 0.45rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   vertical-align: top;
 }
@@ -417,8 +417,9 @@
   }
 
   .p5-main {
-    padding-left: 14.5rem;
-    padding-right: 1.75rem;
+    width: calc(100% - 220px);
+    margin: 0 0 0 220px;
+    padding: 6.5rem 1.75rem 5rem 0.5rem;
   }
 }
 
@@ -428,7 +429,9 @@
   }
 
   .p5-main {
-    padding: 6.5rem 1.4rem 4rem;
+    width: 100%;
+    margin: 0 auto;
+    padding: 7.5rem 1.4rem 4rem;
   }
 
   .p5-kpis {
