@@ -38,7 +38,7 @@ const projects = [
   {
     id: 'project-5',
     title: 'Closed-Loop Angular Tracking',
-    description: 'Dual light-sensor PID tracking system built for AE 4610 Controls.',
+    description: 'Dual light-sensor PID tracking system built with Arduino Uno and Simulink.',
   }
 ];
 

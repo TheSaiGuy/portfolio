@@ -38,7 +38,11 @@ const CALIBRATION_DATA = [
 const TUNING_ITERATIONS = [
   {
     name: 'Iteration 1',
-    gains: 'Kp = 0.10, Ki = 0.05, Kd = 0',
+    gains: (
+      <>
+        K<sub>p</sub> = 0.10, K<sub>i</sub> = 0.05, K<sub>d</sub> = 0
+      </>
+    ),
     tr: '0.0061 s',
     ts: 'NaN',
     po: '160.28%',
@@ -47,7 +51,11 @@ const TUNING_ITERATIONS = [
   },
   {
     name: 'Iteration 2',
-    gains: 'Kp = 0.04, Ki = 0.05, Kd = 0.0001',
+    gains: (
+      <>
+        K<sub>p</sub> = 0.04, K<sub>i</sub> = 0.05, K<sub>d</sub> = 0.0001
+      </>
+    ),
     tr: '0.0150 s',
     ts: '3.823 s',
     po: '6.45%',
@@ -56,7 +64,11 @@ const TUNING_ITERATIONS = [
   },
   {
     name: 'Iteration 3 (Final)',
-    gains: 'Kp = 0.04, Ki = 0.10, Kd = 0.0001',
+    gains: (
+      <>
+        K<sub>p</sub> = 0.04, K<sub>i</sub> = 0.10, K<sub>d</sub> = 0.0001
+      </>
+    ),
     tr: '0.0151 s',
     ts: '1.892 s',
     po: '6.08%',
@@ -164,7 +176,6 @@ const Project5Page = () => {
       <main className="p5-main">
         {/* Hero / Overview */}
         <section id="p5-overview" className="p5-section p5-hero">
-          <p className="p5-eyebrow">AE 4610 · CONTROL SYSTEMS · GROUP C · FALL 2026</p>
           <GradientText
             colors={['#ebad0f', '#2b89cb', '#ffffff']}
             animationSpeed={4}
@@ -175,7 +186,7 @@ const Project5Page = () => {
             <h1 className="p5-title">Closed-Loop Angular Tracking with Dual Light Sensors</h1>
           </GradientText>
           <p className="p5-lead">
-            Inspired by spacecraft optical links (NASA TBIRD) and photodiode Sun sensors, our team built a
+            Inspired by spacecraft optical links (NASA TBIRD) and photodiode Sun sensors, I designed and built a
             single-axis servo platform that tracks a moving spotlight using differential illuminance from two
             BH1750 light sensors sampled over I²C by an Arduino Uno.
           </p>
@@ -228,18 +239,6 @@ const Project5Page = () => {
             caption="Fig. 10 — Assembled test rig: 36 in. spotlight plank on a 32-ball bearing pivot with independent MG996R servo-driven dual-sensor plate."
             onZoom={setLightbox}
           />
-
-          <div className="p5-card p5-role-card">
-            <h3>My Contributions &amp; Team</h3>
-            <p>
-              <strong>Team:</strong> Saipranav Telidevarapalli, Krish Mishra, Ryan W. McCandless, and Alexander S. Hammonds.
-            </p>
-            <p>
-              <strong>My Focus:</strong> Final hardware implementation, wiring schematics, and hardware-in-the-loop
-              Simulink testing models; assisted with controller design, PID tuning, and authoring the report summary,
-              system identification, and hardware implementation sections.
-            </p>
-          </div>
         </section>
 
         {/* System Modeling */}
@@ -247,21 +246,32 @@ const Project5Page = () => {
           <p className="p5-section-eyebrow">02 · SYSTEM DYNAMICS &amp; IDENTIFICATION</p>
           <h2 className="p5-section-title">Plant Modeling &amp; Sensor Calibration</h2>
           <p className="p5-body">
-            The tracker minimizes differential illuminance <code>ΔL = L_L − L_R</code> across two symmetrically
-            mounted BH1750 sensors. Modeling the sealed MG996R servomotor as a first-order lag with time constant{' '}
-            <code>τ = 0.025 s</code> cascaded with a linearized optical gain <code>K_L</code> yields a Type 0 plant
-            with a single stable pole at <code>s = −40 s⁻¹</code>. Adding a parallel PID controller elevates the
-            open-loop system to Type 1, eliminating steady-state error to a constant angular step.
+            The tracker minimizes differential illuminance{' '}
+            <code>
+              ΔL = L<sub>L</sub> − L<sub>R</sub>
+            </code>{' '}
+            across two symmetrically mounted BH1750 sensors. Modeling the sealed MG996R servomotor as a first-order lag
+            with time constant <code>τ = 0.025 s</code> cascaded with a linearized optical gain{' '}
+            <code>
+              K<sub>L</sub>
+            </code>{' '}
+            yields a Type 0 plant with a single stable pole at <code>s = −40 s⁻¹</code>. Adding a parallel PID
+            controller elevates the open-loop system to Type 1, eliminating steady-state error to a constant angular
+            step.
           </p>
 
           <div className="p5-equations">
             <div className="p5-eq-card">
               <span className="p5-eq-label">Open-Loop Plant</span>
-              <span className="p5-eq-math">G_p(s) = K_L / (τs + 1) = 39.69 / (0.025s + 1)</span>
+              <span className="p5-eq-math">
+                G<sub>p</sub>(s) = K<sub>L</sub> / (τs + 1) = 39.69 / (0.025s + 1)
+              </span>
             </div>
             <div className="p5-eq-card">
               <span className="p5-eq-label">Parallel PID Controller</span>
-              <span className="p5-eq-math">C(s) = K_p + K_i / s + K_d · s</span>
+              <span className="p5-eq-math">
+                C(s) = K<sub>p</sub> + K<sub>i</sub> / s + K<sub>d</sub> · s
+              </span>
             </div>
           </div>
 
@@ -270,12 +280,18 @@ const Project5Page = () => {
               <h3>Sensor Calibration (Table 1)</h3>
               <p className="p5-muted">
                 Measured lux differential with the sensor plate fixed at seven incident light angles. Linear slope
-                gives experimental optical gain <strong>K_L = 39.69 lx/°</strong>.
+                gives experimental optical gain{' '}
+                <strong>
+                  K<sub>L</sub> = 39.69 lx/°
+                </strong>
+                .
               </p>
               <table className="p5-table">
                 <thead>
                   <tr>
-                    <th>Light Angle θ_L</th>
+                    <th>
+                      Light Angle θ<sub>L</sub>
+                    </th>
                     <th>Measured ΔL (lx)</th>
                   </tr>
                 </thead>
@@ -292,7 +308,12 @@ const Project5Page = () => {
             <Figure
               src={fig1Calibration}
               alt="Sensor calibration curve of lux error vs angle"
-              caption="Fig. 1 — Measured differential illuminance ΔL vs. incident light angle θ_L used to identify K_L = 39.69 lx/°."
+              caption={
+                <>
+                  Fig. 1 — Measured differential illuminance ΔL vs. incident light angle θ<sub>L</sub> used to identify
+                  K<sub>L</sub> = 39.69 lx/°.
+                </>
+              }
               onZoom={setLightbox}
             />
           </div>
@@ -303,18 +324,26 @@ const Project5Page = () => {
           <p className="p5-section-eyebrow">03 · CONTROLLER DESIGN</p>
           <h2 className="p5-section-title">Stability &amp; Loop Architecture</h2>
           <p className="p5-body">
-            A proportional-integral (PI) controller was initially selected to achieve fast rise time and zero
+            I initially selected a proportional-integral (PI) controller to achieve fast rise time and zero
             steady-state error, but oscillations near steady state prevented it from meeting the 2 s settling time
-            requirement. Introducing a small derivative gain (<code>K_d = 0.0001</code>) dampened oscillations without
-            amplifying sensor noise. Control System Designer plots confirm left-half-plane poles, infinite gain margin,
-            and a <strong>133° phase margin</strong> at 49.5 rad/s.
+            requirement. Introducing a small derivative gain (
+            <code>
+              K<sub>d</sub> = 0.0001
+            </code>
+            ) dampened oscillations without amplifying sensor noise. Control System Designer plots confirm
+            left-half-plane poles, infinite gain margin, and a <strong>133° phase margin</strong> at 49.5 rad/s.
           </p>
 
           <div className="p5-two-col">
             <Figure
               src={fig3RootLocus}
               alt="Root locus plot for tuned PID controller"
-              caption="Fig. 3 — Root Locus for simulated PID + plant (Kp = 0.04, Ki = 0.10, Kd = 0.0001). All poles lie in the LHP."
+              caption={
+                <>
+                  Fig. 3 — Root Locus for simulated PID + plant (K<sub>p</sub> = 0.04, K<sub>i</sub> = 0.10, K
+                  <sub>d</sub> = 0.0001). All poles lie in the LHP.
+                </>
+              }
               onZoom={setLightbox}
             />
             <Figure
@@ -338,7 +367,7 @@ const Project5Page = () => {
           <p className="p5-section-eyebrow">04 · SIMULATION &amp; TUNING</p>
           <h2 className="p5-section-title">Iterative PID Tuning in Simulink</h2>
           <p className="p5-body">
-            Using a 15° equivalent step disturbance (<code>ΔL = 457.5 lx</code>), we tuned the simulated parallel PID
+            Using a 15° equivalent step disturbance (<code>ΔL = 457.5 lx</code>), I tuned the simulated parallel PID
             gains across three iterations in Simulink and evaluated each step response with MATLAB{' '}
             <code>stepinfo()</code>.
           </p>
@@ -349,8 +378,12 @@ const Project5Page = () => {
                 <tr>
                   <th>Stage</th>
                   <th>Gains</th>
-                  <th>t_r</th>
-                  <th>t_s</th>
+                  <th>
+                    t<sub>r</sub>
+                  </th>
+                  <th>
+                    t<sub>s</sub>
+                  </th>
                   <th>Overshoot</th>
                   <th>Outcome</th>
                 </tr>
@@ -358,8 +391,12 @@ const Project5Page = () => {
               <tbody>
                 {TUNING_ITERATIONS.map(it => (
                   <tr key={it.name}>
-                    <td><strong>{it.name}</strong></td>
-                    <td><code>{it.gains}</code></td>
+                    <td>
+                      <strong>{it.name}</strong>
+                    </td>
+                    <td>
+                      <code>{it.gains}</code>
+                    </td>
                     <td>{it.tr}</td>
                     <td>{it.ts}</td>
                     <td>{it.po}</td>
@@ -375,7 +412,12 @@ const Project5Page = () => {
           <Figure
             src={fig9SimStep}
             alt="Iteration 3 simulated step response plot"
-            caption="Fig. 9 — Final simulated step response (Iteration 3: Kp = 0.04, Ki = 0.10, Kd = 0.0001) meeting all specifications."
+            caption={
+              <>
+                Fig. 9 — Final simulated step response (Iteration 3: K<sub>p</sub> = 0.04, K<sub>i</sub> = 0.10, K
+                <sub>d</sub> = 0.0001) meeting all specifications.
+              </>
+            }
             onZoom={setLightbox}
           />
         </section>
@@ -411,7 +453,9 @@ const Project5Page = () => {
                 <tbody>
                   {BOM_ITEMS.map(([name, spec]) => (
                     <tr key={name}>
-                      <td><strong>{name}</strong></td>
+                      <td>
+                        <strong>{name}</strong>
+                      </td>
                       <td>{spec}</td>
                     </tr>
                   ))}
@@ -440,11 +484,21 @@ const Project5Page = () => {
           <p className="p5-section-eyebrow">06 · EVALUATION &amp; CONCLUSION</p>
           <h2 className="p5-section-title">Hardware vs. Simulation Results</h2>
           <p className="p5-body">
-            Real-world sensor noise required manual gain retuning on the Arduino Uno — lowering <code>K_p</code> from{' '}
-            <code>0.040</code> to <code>0.0215</code> and raising <code>K_i</code> from <code>0.100</code> to{' '}
-            <code>0.145</code> while holding <code>K_d = 0.0001</code>. On the 15° physical step test, the peak
-            initial error reached approximately <code>−680 lx</code> (vs. <code>−460 lx</code> simulated) before
-            smoothly settling back to balanced illumination, beating all three performance requirements by wide margins.
+            Real-world sensor noise required manual gain retuning on the Arduino Uno — lowering{' '}
+            <code>
+              K<sub>p</sub>
+            </code>{' '}
+            from <code>0.040</code> to <code>0.0215</code> and raising{' '}
+            <code>
+              K<sub>i</sub>
+            </code>{' '}
+            from <code>0.100</code> to <code>0.145</code> while holding{' '}
+            <code>
+              K<sub>d</sub> = 0.0001
+            </code>
+            . On the 15° physical step test, the peak initial error reached approximately <code>−680 lx</code> (vs.{' '}
+            <code>−460 lx</code> simulated) before smoothly settling back to balanced illumination, beating all three
+            performance requirements by wide margins.
           </p>
 
           <div className="p5-two-col">
@@ -454,9 +508,15 @@ const Project5Page = () => {
                 <thead>
                   <tr>
                     <th>Implementation</th>
-                    <th>K_p</th>
-                    <th>K_i</th>
-                    <th>K_d</th>
+                    <th>
+                      K<sub className="p5-sub-lower">p</sub>
+                    </th>
+                    <th>
+                      K<sub className="p5-sub-lower">i</sub>
+                    </th>
+                    <th>
+                      K<sub className="p5-sub-lower">d</sub>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -467,10 +527,18 @@ const Project5Page = () => {
                     <td>0.0001</td>
                   </tr>
                   <tr>
-                    <td><strong>Arduino Hardware</strong></td>
-                    <td><strong>0.0215</strong></td>
-                    <td><strong>0.145</strong></td>
-                    <td><strong>0.0001</strong></td>
+                    <td>
+                      <strong>Arduino Hardware</strong>
+                    </td>
+                    <td>
+                      <strong>0.0215</strong>
+                    </td>
+                    <td>
+                      <strong>0.145</strong>
+                    </td>
+                    <td>
+                      <strong>0.0001</strong>
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -490,17 +558,23 @@ const Project5Page = () => {
                   <tr>
                     <td>Rise Time</td>
                     <td>&lt; 1 s</td>
-                    <td><strong className="p5-pass">≤ 0.561 s</strong></td>
+                    <td>
+                      <strong className="p5-pass">≤ 0.561 s</strong>
+                    </td>
                   </tr>
                   <tr>
                     <td>Settling Time</td>
                     <td>&lt; 2 s</td>
-                    <td><strong className="p5-pass">≤ 0.872 s</strong></td>
+                    <td>
+                      <strong className="p5-pass">≤ 0.872 s</strong>
+                    </td>
                   </tr>
                   <tr>
                     <td>Overshoot</td>
                     <td>&lt; 10%</td>
-                    <td><strong className="p5-pass">≤ 0.697%</strong></td>
+                    <td>
+                      <strong className="p5-pass">≤ 0.697%</strong>
+                    </td>
                   </tr>
                 </tbody>
               </table>

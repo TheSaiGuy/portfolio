@@ -213,10 +213,6 @@
   margin-bottom: 0;
 }
 
-.p5-role-card {
-  border-left: 3px solid #ebad0f;
-}
-
 .p5-future-card {
   border-left: 3px solid #2b89cb;
 }
@@ -326,6 +322,16 @@
 
 .p5-table tbody tr:last-child td {
   border-bottom: none;
+}
+
+.p5-page sub {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: sub;
+}
+
+.p5-sub-lower {
+  text-transform: lowercase;
 }
 
 .p5-pass {
