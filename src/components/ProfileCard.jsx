@@ -326,22 +326,18 @@ const ProfileCardComponent = ({
       <div
         ref={shellRef}
         className={`pc-card-shell${isFlipped ? ' is-flipped' : ''}${backContent ? ' is-flippable' : ''}`}
-        role={backContent ? 'button' : undefined}
-        tabIndex={backContent ? 0 : undefined}
-        aria-label={
-          backContent
-            ? isFlipped
-              ? 'Flip card back to photo'
-              : 'Flip card to view experience'
-            : undefined
-        }
-        aria-pressed={backContent ? isFlipped : undefined}
-        onClick={handleCardClick}
-        onKeyDown={handleCardKeyDown}
       >
         <div className="pc-card-tilt">
           <div className="pc-flipper">
-            <section className="pc-card pc-card-front">
+            <section
+              className="pc-card pc-card-front"
+              role={backContent ? 'button' : undefined}
+              tabIndex={backContent && !isFlipped ? 0 : -1}
+              aria-label={backContent ? 'Flip card to view experience' : undefined}
+              aria-hidden={backContent ? isFlipped : undefined}
+              onClick={handleCardClick}
+              onKeyDown={handleCardKeyDown}
+            >
               <div className="pc-inside">
                 <div className="pc-shine" />
                 <div className="pc-glare" />
