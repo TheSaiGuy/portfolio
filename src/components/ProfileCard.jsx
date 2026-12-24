@@ -395,7 +395,9 @@ const ProfileCardComponent = ({
             </section>
             {backContent && (
               <section className="pc-card pc-card-back" aria-hidden={!isFlipped}>
-                {backContent}
+                {typeof backContent === 'function'
+                  ? backContent(() => setIsFlipped(false))
+                  : backContent}
               </section>
             )}
           </div>
