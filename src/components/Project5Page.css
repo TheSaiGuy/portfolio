@@ -12,7 +12,7 @@
   left: -65px;
   width: 360px;
   height: 230px;
-  z-index: 15;
+  z-index: 5;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -25,8 +25,10 @@
 }
 
 .p5-main {
-  width: min(920px, calc(100% - 290px));
-  margin: 0 auto 0 250px;
+  position: relative;
+  z-index: 10;
+  width: min(920px, calc(100% - 310px));
+  margin: 0 auto 0 270px;
   padding: 6.5rem 2.5rem 6rem 1rem;
   display: flex;
   flex-direction: column;
