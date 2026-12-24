@@ -13,11 +13,8 @@ const EXPERIENCES = [
     logo: logoRelativity,
     logoAlt: 'Relativity Space',
     logoClass: 'exp-logo--relativity',
-    highlights: [
-      'Spearheaded cold spray additive manufacturing development and wrote a heat transfer simulation.',
-      'Led design & CFD of an inert gas shroud that reduced oxygen pickup by 70%.',
-      'Optimized cold spray nozzle geometry using Method of Characteristics and CFD.'
-    ]
+    summary:
+      'Led cold spray additive manufacturing development and wrote a heat transfer simulation to model thermal loss during deposition. Designed and analyzed an inert gas shrouding component via CFD that cut oxygen pickup by 70%, and optimized nozzle geometry using Method of Characteristics.'
   },
   {
     id: 'yjsp',
@@ -27,11 +24,8 @@ const EXPERIENCES = [
     logo: logoYjsp,
     logoAlt: 'Yellow Jacket Space Program',
     logoClass: 'exp-logo--yjsp',
-    highlights: [
-      'Designing vehicle structures for Elytra, a student space-shot rocket.',
-      'Built and tested a self-actuated launch lug mechanism and test rig.',
-      'Engineered GSE pressurized nitrogen P&ID with vent, isolation, and check valves.'
-    ]
+    summary:
+      'Designed vehicle structures for Elytra, a student space-shot rocket, through static and dynamic loads analysis. Built and tested a self-actuated launch lug mechanism and test rig, and developed the ground support equipment P&ID for high-pressure nitrogen handling with vent, isolation, and check valves.'
   },
   {
     id: 'gt',
@@ -41,11 +35,8 @@ const EXPERIENCES = [
     logo: logoGt,
     logoAlt: 'Georgia Tech',
     logoClass: 'exp-logo--gt',
-    highlights: [
-      'Aerospace Robotics Lab — Lunar rover ROS2 control & neural-network EKF.',
-      'GT Supersonics Club — 6DOF Simulink FDM, EKF & supersonic plug-nozzle CFD.',
-      'Computational Combustion Lab — Exascale Python CFD solver (CuPy, mpi4py).'
-    ]
+    summary:
+      'Pursuing a BS/MS in Aerospace Engineering while contributing across three teams: ROS2 control and neural-network EKF estimation for a lunar rover in the Aerospace Robotics Lab, 6DOF flight dynamics and supersonic plug-nozzle CFD in the Supersonics Club, and a parallelized exascale Python CFD solver in the Computational Combustion Lab.'
   }
 ];
 
@@ -120,11 +111,7 @@ const ExperiencePanels = ({ onFlipBack }) => {
           <div className="exp-detail__accent" />
           <div className="exp-detail__role">{selected.role}</div>
 
-          <ul className="exp-detail__list">
-            {selected.highlights.map((point, idx) => (
-              <li key={idx}>{point}</li>
-            ))}
-          </ul>
+          <p className="exp-detail__summary">{selected.summary}</p>
 
           <div className="exp-detail__switcher">
             {EXPERIENCES.map(item => (

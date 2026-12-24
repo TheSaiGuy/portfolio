@@ -196,20 +196,12 @@
   flex-shrink: 0;
 }
 
-.exp-detail__list {
+.exp-detail__summary {
   margin: 0;
-  padding-left: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   flex: 1;
   color: rgba(255, 255, 255, 0.84);
-  font-size: 0.72rem;
-  line-height: 1.4;
-}
-
-.exp-detail__list li::marker {
-  color: #ebad0f;
+  font-size: 0.74rem;
+  line-height: 1.55;
 }
 
 .exp-detail__switcher {
