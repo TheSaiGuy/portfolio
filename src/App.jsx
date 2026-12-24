@@ -8,6 +8,7 @@ import { LiquidMetalButton } from './shaders/liquid-metal-button/LiquidMetalButt
 import ProfileCard from './components/ProfileCard';
 import ExperiencePanels from './components/ExperiencePanels';
 import LineSidebar from './components/LineSidebar';
+import Project5Page from './components/Project5Page';
 import profileImg from './assets/profile.png';
 import resumePdf from './assets/SaiResumeSep2026_Gen_.pdf';
 import './App.css';
@@ -36,8 +37,8 @@ const projects = [
   },
   {
     id: 'project-5',
-    title: 'Project 5',
-    description: 'Details coming soon.',
+    title: 'Closed-Loop Angular Tracking',
+    description: 'Dual light-sensor PID tracking system built for AE 4610 Controls.',
   }
 ];
 
@@ -226,6 +227,11 @@ function Home() {
 function ProjectPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+
+  if (id === 'project-5') {
+    return <Project5Page />;
+  }
+
   const project = projects.find(p => p.id === id);
 
   if (!project) return <div>Project not found</div>;

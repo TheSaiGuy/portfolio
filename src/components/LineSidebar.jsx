@@ -40,6 +40,7 @@ const LineSidebar = ({
   fontSize = 1.1,
   smoothing = 100,
   defaultActive = null,
+  activeIndex: controlledActive,
   onItemClick,
   className = ''
 }) => {
@@ -49,9 +50,10 @@ const LineSidebar = ({
   const currentRef = useRef([]);
   const rafRef = useRef(null);
   const lastRef = useRef(0);
-  const activeRef = useRef(defaultActive);
+  const [internalActive, setInternalActive] = useState(defaultActive);
+  const activeIndex = controlledActive !== undefined ? controlledActive : internalActive;
+  const activeRef = useRef(activeIndex);
   const smoothingRef = useRef(smoothing);
-  const [activeIndex, setActiveIndex] = useState(defaultActive);
 
   activeRef.current = activeIndex;
   smoothingRef.current = smoothing;
@@ -119,10 +121,10 @@ const LineSidebar = ({
 
   const handleClick = useCallback(
     (index, label) => {
-      setActiveIndex(index);
+      if (controlledActive === undefined) setInternalActive(index);
       onItemClick?.(index, label);
     },
-    [onItemClick]
+    [controlledActive, onItemClick]
   );
 
   useEffect(() => {
