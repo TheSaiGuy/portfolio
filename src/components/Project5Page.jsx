@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { LiquidMetalButton } from '../shaders/liquid-metal-button/LiquidMetalButton';
 import GradientText from './GradientText';
 import LineSidebar from './LineSidebar';
-import reportPdf from '../assets/AE4610_A04_C_Final_Report.pdf';
 import fig1Calibration from '../assets/project5/fig1-calibration.png';
 import fig3RootLocus from '../assets/project5/fig3-root-locus.png';
 import fig4Bode from '../assets/project5/fig4-bode.png';
@@ -199,14 +198,6 @@ const Project5Page = () => {
               className="p5-btn p5-btn--primary"
             >
               Watch Demo Video ↗
-            </a>
-            <a
-              href={reportPdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p5-btn p5-btn--secondary"
-            >
-              Open Full Report (PDF) ↗
             </a>
           </div>
 
