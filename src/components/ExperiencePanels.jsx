@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import logoRelativity from '../assets/logo-relativity-mark.svg';
-import logoYjsp from '../assets/logo-yjsp.png';
+import logoYjsp from '../assets/logo-yjsp-light.png';
 import logoGt from '../assets/logo-gt.svg';
-import bgRelativity from '../assets/bg-relativity.jpg';
-import bgYjsp from '../assets/bg-yjsp.jpg';
-import bgGt from '../assets/bg-gt.jpg';
 import './ExperiencePanels.css';
 
 const EXPERIENCES = [
@@ -14,9 +11,8 @@ const EXPERIENCES = [
     dates: 'May – Aug 2026',
     role: 'Mechanical Engineer Intern',
     logo: logoRelativity,
-    logoAlt: 'Relativity Space logo',
-    bg: bgRelativity,
-    bgPosition: 'center center',
+    logoAlt: 'Relativity Space',
+    logoClass: 'exp-logo--relativity',
     highlights: [
       'Spearheaded cold spray additive manufacturing development and wrote a heat transfer simulation.',
       'Led design & CFD of an inert gas shroud that reduced oxygen pickup by 70%.',
@@ -29,9 +25,8 @@ const EXPERIENCES = [
     dates: 'Aug 2023 – Present',
     role: 'Propulsion & Structures Engineer',
     logo: logoYjsp,
-    logoAlt: 'Yellow Jacket Space Program logo',
-    bg: bgYjsp,
-    bgPosition: 'center center',
+    logoAlt: 'Yellow Jacket Space Program',
+    logoClass: 'exp-logo--yjsp',
     highlights: [
       'Designing vehicle structures for Elytra, a student space-shot rocket.',
       'Built and tested a self-actuated launch lug mechanism and test rig.',
@@ -44,9 +39,8 @@ const EXPERIENCES = [
     dates: 'BS 2026 · MS 2027',
     role: 'BS/MS Aerospace Engineering',
     logo: logoGt,
-    logoAlt: 'Georgia Tech logo',
-    bg: bgGt,
-    bgPosition: 'center 25%',
+    logoAlt: 'Georgia Tech',
+    logoClass: 'exp-logo--gt',
     highlights: [
       'Aerospace Robotics Lab — Lunar rover ROS2 control & neural-network EKF.',
       'GT Supersonics Club — 6DOF Simulink FDM, EKF & supersonic plug-nozzle CFD.',
@@ -77,88 +71,76 @@ const ExperiencePanels = ({ onFlipBack }) => {
 
   return (
     <div className="exp-panels" onClick={e => e.stopPropagation()}>
-      {/* Default 3 vertical blurred strips matching reference layout */}
-      <div className={`exp-strips${selected ? ' is-dimmed' : ''}`}>
+      {/* Plain vertically stacked logos (gray at rest, full color on hover) */}
+      <div className={`exp-stack${selected ? ' is-hidden' : ''}`}>
         {EXPERIENCES.map(item => (
           <button
             key={item.id}
             type="button"
-            className="exp-strip"
+            className="exp-stack__row"
             onClick={e => handleSelect(e, item.id)}
             aria-label={`View ${item.label} summary`}
           >
             <img
-              className="exp-strip__bg"
-              src={item.bg}
-              alt=""
-              style={{ objectPosition: item.bgPosition }}
+              src={item.logo}
+              alt={item.logoAlt}
+              className={`exp-stack__logo ${item.logoClass}`}
               draggable="false"
             />
-            <span className="exp-strip__scrim" aria-hidden="true" />
-            <span className="exp-strip__logo-badge">
-              <img src={item.logo} alt={item.logoAlt} draggable="false" />
-            </span>
-            <span className="exp-strip__label">{item.label}</span>
           </button>
         ))}
       </div>
 
-      {/* Expanded summary overlay when a logo strip is clicked */}
+      {/* Expanded summary overlay when a logo is clicked */}
       {selected && (
         <div className="exp-detail" role="region" aria-label={`${selected.label} details`}>
-          <img
-            className="exp-detail__bg"
-            src={selected.bg}
-            alt=""
-            style={{ objectPosition: selected.bgPosition }}
-            draggable="false"
-          />
-          <div className="exp-detail__scrim" aria-hidden="true" />
+          <div className="exp-detail__top">
+            <div className="exp-detail__logo-wrap">
+              <img
+                src={selected.logo}
+                alt={selected.logoAlt}
+                className={`exp-detail__logo ${selected.logoClass}`}
+                draggable="false"
+              />
+            </div>
+            <div className="exp-detail__heading">
+              <div className="exp-detail__name">{selected.label}</div>
+              <div className="exp-detail__date">{selected.dates}</div>
+            </div>
+            <button
+              type="button"
+              className="exp-detail__close"
+              onClick={handleClose}
+              aria-label="Back to logos"
+            >
+              ×
+            </button>
+          </div>
 
-          <div className="exp-detail__inner">
-            <div className="exp-detail__top">
-              <div className="exp-detail__badge">
-                <img src={selected.logo} alt={selected.logoAlt} draggable="false" />
-              </div>
-              <div className="exp-detail__heading">
-                <div className="exp-detail__name">{selected.label}</div>
-                <div className="exp-detail__date">{selected.dates}</div>
-              </div>
+          <div className="exp-detail__accent" />
+          <div className="exp-detail__role">{selected.role}</div>
+
+          <ul className="exp-detail__list">
+            {selected.highlights.map((point, idx) => (
+              <li key={idx}>{point}</li>
+            ))}
+          </ul>
+
+          <div className="exp-detail__switcher">
+            {EXPERIENCES.map(item => (
               <button
+                key={item.id}
                 type="button"
-                className="exp-detail__close"
-                onClick={handleClose}
-                aria-label="Back to logos"
+                className={`exp-switcher__btn${item.id === selected.id ? ' is-active' : ''}`}
+                onClick={e => {
+                  e.stopPropagation();
+                  setSelectedId(item.id);
+                }}
+                aria-label={`Show ${item.label}`}
               >
-                ×
+                <img src={item.logo} alt={item.logoAlt} draggable="false" />
               </button>
-            </div>
-
-            <div className="exp-detail__accent" />
-            <div className="exp-detail__role">{selected.role}</div>
-
-            <ul className="exp-detail__list">
-              {selected.highlights.map((point, idx) => (
-                <li key={idx}>{point}</li>
-              ))}
-            </ul>
-
-            <div className="exp-detail__switcher">
-              {EXPERIENCES.map(item => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`exp-switcher__btn${item.id === selected.id ? ' is-active' : ''}`}
-                  onClick={e => {
-                    e.stopPropagation();
-                    setSelectedId(item.id);
-                  }}
-                  aria-label={`Show ${item.label}`}
-                >
-                  <img src={item.logo} alt={item.logoAlt} draggable="false" />
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       )}
